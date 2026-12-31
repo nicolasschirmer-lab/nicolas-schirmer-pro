@@ -25,5 +25,13 @@ await page.locator('[name=receivables]').fill('100');await page.locator('[name=s
 assert.match(await page.locator('#dso-result').innerText(),/36 jours/);
 await page.goto(base+'atlas/');await page.locator('#chat-form input').fill('IMX');await page.locator('#chat-form button').click();assert.match(await page.locator('#chat-history').innerText(),/LBPLF|La Banque Postale/);
 await page.locator('#mission-text').fill('IMX anglais');await page.locator('#mission-form button').click();assert.match(await page.locator('#mission-result').innerText(),/1 compétence\(s\) documentée\(s\) sur 2/);
+for(const [question,expected] of [['Quel salaire ?',/Je ne communique pas/],['Quel temps fait-il à Tokyo ?',/pas de réponse validée/]]){
+ await page.locator('#chat-form input').fill(question);await page.locator('#chat-form button').click();assert.match(await page.locator('#chat-history').innerText(),expected);
+}
+await page.locator('#mission-text').fill('MOA crédit IMX anglais');await page.locator('#mission-form button').click();assert.match(await page.locator('#mission-result').innerText(),/3 compétence\(s\) documentée\(s\) sur 4/);
+await page.locator('#mission-text').fill('Python Kubernetes');await page.locator('#mission-form button').click();assert.match(await page.locator('#mission-result').innerText(),/Aucune compétence reconnue/);assert.doesNotMatch(await page.locator('#mission-result').innerText(),/3 compétence/);
+await page.goto(base);await page.getByRole('navigation',{name:'Navigation principale'}).getByRole('link',{name:'Applications',exact:true}).click();
+await page.locator('#factor-form').waitFor();assert.equal(await page.getByRole('navigation').getByRole('link',{name:'Applications',exact:true}).getAttribute('aria-current'),'page');
+await page.goBack();await page.getByRole('navigation').getByRole('link',{name:'Accueil',exact:true}).waitFor();assert.equal(await page.getByRole('navigation').getByRole('link',{name:'Accueil',exact:true}).getAttribute('aria-current'),'page');
 assert.deepEqual(errors,[]);console.log('PASS calculators and Atlas');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
