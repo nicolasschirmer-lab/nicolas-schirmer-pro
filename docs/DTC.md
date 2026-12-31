@@ -1,0 +1,9 @@
+# DTC — Conception technique
+
+## Référentiel actualisé — 31/12/2026
+Angular 22.3.2, TypeScript 6, Node 24, composants standalone, routes lazy, SSG, TitleStrategy, moteurs locaux. Branche isolée, noindex. Lockfile et préfixe Pages à finaliser.
+
+Lockfile v3 versionné, npm ci en lecture seule, build SSG à la racine et sous /nicolas-schirmer-pro/. Design tokens et composants standalone. Playwright installé séparément : verrouillage du tooling à compléter.
+
+GO technique périmètre testé ; NO-GO publication. Les réserves ci-dessus prévalent sur les mentions historiques.
+Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522

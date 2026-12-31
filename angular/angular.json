@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "projects": {
+    "site": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.json",
+            "outputPath": "dist/site",
+            "baseHref": "/",
+            "styles": [
+              "src/design-tokens.css"
+            ],
+            "server": "src/main.server.ts",
+            "outputMode": "static",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public",
+                "output": "/"
+              }
+            ]
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "site:build"
+          }
+        }
+      }
+    }
+  }
+}

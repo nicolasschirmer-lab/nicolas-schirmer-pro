@@ -38,3 +38,24 @@ Suivi opérationnel : [issue #1](https://github.com/nicolasschirmer-lab/nicolas-
 | WEB-67 | Évaluer la pertinence | Corpus représentatif, négations, niveaux, exigences obligatoires | À faire |
 
 Sentinelle : risque ouvert de faux positifs lexicaux ; pas de décision automatique de recrutement. Publication bloquée tant que la qualification et Pages ne sont pas validés. Synchronisation interface BA Assistant non attestée.
+
+## Migration Angular — pilote isolé
+| ID | Exigence | Acceptation | Statut |
+|---|---|---|---|
+| PRO-ANG-01 | Socle Angular 22 / TypeScript 6 | Build reproductible, lockfile, CI | Build validé ; lockfile restant |
+| PRO-ANG-02 | Design System commun | Navigation, composants accessibles, identité conservée | À faire |
+| PRO-ANG-03 | Migrer les neuf pages | Parité fonctionnelle, liens historiques conservés | 9 routes validées ; accueil complet et anciens liens à finaliser |
+| PRO-ANG-04 | Migrer Atlas, audio et calculateurs | Tests de non-régression | Atlas et calculateurs validés ; audio restant |
+| PRO-ANG-05 | SEO | Prérendu, canonical, sitemap, métadonnées par page | SSG et descriptions validés ; canonical/sitemap restants |
+| PRO-ANG-06 | Qualification | IQC avant/après, mobile, accessibilité, rollback, Sentinelle | 50 contrôles réussis ; IQC et recette approfondie restants |
+
+Le pilote est noindex, non publié; main inchangée. Version Angular choisie par le Tech Lead, compatibilité à vérifier. Publication Pages toujours bloquée indépendamment de la migration.
+
+## Incréments complémentaires
+| ID | Exigence | Acceptation | Statut |
+|---|---|---|---|
+| PRO-ANG-07 | Sécurité Angular 22 | Audit npm global et runtime, non-régression | GO candidat : 0 signalement, run 52988363304 |
+| PRO-ANG-08 | Reproductibilité | Lockfile versionné, npm ci, audit sur arbre figé | À faire |
+| PRO-ANG-09 | Déploiement statique | Préfixe Pages, anciens liens, HTTP 200 | Bloqué Pages ; non publié |
+
+Référence de qualification : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52988363304. GO technique candidat, NO-GO publication. Aucun merge.

@@ -1,0 +1,126 @@
+name: Angular pilot
+on:
+  push:
+    branches: [main, feature/angular-migration, feature/angular-22-security, fix/angular-pages-publication]
+  pull_request:
+    paths: ['angular/**', '.github/workflows/angular-pilot.yml', '.github/workflows/quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: angular
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Verify static HTML output
+        run: |
+          for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire; do
+            file="dist/site/browser/${route:+$route/}index.html"
+            test -s "$file"
+            grep -qi '<h1' "$file"
+            grep -qi 'name="description"' "$file"
+            echo "PASS static HTML: ${route:-home}"
+          done
+      - run: npm install --no-save playwright@1.51.1
+      - run: npm audit --json > npm-audit.json || true
+      - run: npm audit --omit=dev --json > npm-audit-runtime.json || true
+      - name: Summarize dependency findings
+        run: |
+          node -e 'for(const f of ["npm-audit.json","npm-audit-runtime.json"]){const a=require("./"+f);console.log(f,JSON.stringify(a.metadata?.vulnerabilities));for(const [n,v] of Object.entries(a.vulnerabilities??{}))console.log(n,v.severity,"direct="+v.isDirect,"fix="+JSON.stringify(v.fixAvailable));if(a.error)throw Error(JSON.stringify(a.error));}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angular-dependency-audit
+          path: |
+            angular/npm-audit.json
+            angular/npm-audit-runtime.json
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/site/browser &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node tests/browser.cjs
+          node tests/seo.cjs
+      - name: Verify GitHub Pages subpath without deployment
+        run: |
+          npm run build -- --base-href /nicolas-schirmer-pro/
+          mkdir -p /tmp/pages-preview
+          ln -s "$PWD/dist/site/browser" /tmp/pages-preview/nicolas-schirmer-pro
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/pages-preview &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/nicolas-schirmer-pro/ >/dev/null && break; sleep 1; done
+          SITE_BASE=http://127.0.0.1:4174/nicolas-schirmer-pro/ node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angular-pilot
+          path: angular/dist/site
+
+      - name: Préparer le paquet Pages testé
+        run: |
+          set -euo pipefail
+          touch dist/site/browser/.nojekyll
+          test -s dist/site/browser/index.html
+          test -s dist/site/browser/sitemap.xml
+          test -s dist/site/browser/robots.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angular-pages-verified
+          path: angular/dist/site/browser
+          include-hidden-files: true
+
+  publication:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: angular-pages-verified
+          path: _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Vérifier l'intégralité du paquet public
+        env:
+          PUBLIC_URL: https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          verify() {
+            local path="$1" source="$2" status
+            for attempt in 1 2 3 4 5 6; do
+              if status=$(curl --silent --show-error --location --max-time 30 --output "$tmp" --write-out '%{http_code}' "${PUBLIC_URL}${path}") &&
+                 [ "$status" = 200 ] && cmp -s "$tmp" "$source"; then
+                printf 'OK HTTP 200 + contenu identique : %s\n' "${path:-/}"
+                return 0
+              fi
+              echo "Tentative $attempt : ${path:-/} HTTP ${status:-indisponible} ou contenu différent"
+              if [ "$attempt" -lt 6 ]; then sleep 10; fi
+            done
+            return 1
+          }
+          for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire; do
+            verify "${route:+$route/}" "_site/${route:+$route/}index.html"
+          done
+          while IFS= read -r -d '' file; do
+            verify "${file#_site/}" "$file"
+          done < <(find _site -type f ! -name '.nojekyll' -print0)
