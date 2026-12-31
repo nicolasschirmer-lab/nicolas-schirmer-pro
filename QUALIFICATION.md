@@ -43,3 +43,12 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Audit npm global et --omit=dev : 0 vulnérabilité signalée, contre 24 globales auparavant. ANG-ANO-02 corrigée sur le candidat uniquement, sous réserve de reproductibilité.
 - Initial 238.16 kB (+1.97% vs 233.56), transfert estimé 65.53 kB (+1.50%). Objectif de poids non atteint, compromis accepté par Architecte pour la sécurité.
 - GO technique candidat sur périmètre testé ; NO-GO publication : lockfile reproductible, parité visuelle/fonctionnelle complète, IQC et GitHub Pages à qualifier. Aucun merge.
+
+
+## 31 décembre 2026 — Qualification Angular, incrément SEO et responsive
+
+- Run [52991930519](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52991930519) : succès SEO, sitemap, robots et audio.
+- Run [52992000814](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52992000814) : succès des contrôles responsive sur neuf routes et trois résolutions, accessibilité structurelle, calculatrices et Atlas de base.
+- Run [52992121366](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52992121366) : recette Atlas enrichie et navigation en attente de résultat au moment de la rédaction.
+- Audio déplacé sans modification du blob Git. Pipeline historique isolé sur la branche Angular. Couverture historique complète non démontrée.
+- GO technique limité au commit 031392db0abda57d9722130ac9ab952930cbeef1 ; NO-GO publication. IQC composite non calculé faute de mesures complètes.
