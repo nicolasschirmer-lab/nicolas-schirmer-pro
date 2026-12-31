@@ -24,6 +24,11 @@
                 "glob": "blue-note-for-atlas.mp3",
                 "input": "../assets",
                 "output": "assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "public",
+                "output": "/"
               }
             ]
           }
