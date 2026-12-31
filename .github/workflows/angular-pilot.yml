@@ -19,6 +19,15 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - name: Verify static HTML output
+        run: |
+          for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire; do
+            file="dist/site/browser/${route:+$route/}index.html"
+            test -s "$file"
+            grep -qi '<h1' "$file"
+            grep -qi 'name="description"' "$file"
+            echo "PASS static HTML: ${route:-home}"
+          done
       - run: npm install --no-save playwright@1.51.1
       - run: npm audit --json > npm-audit.json || true
       - uses: actions/upload-artifact@v4
