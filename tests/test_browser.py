@@ -98,5 +98,28 @@ class BrowserRecipe(unittest.TestCase):
         finally:
             page.close()
 
+    def test_atlas_mission_matching(self):
+        for entry in ("atlas.html", "index.html"):
+            page = self.browser.new_page(viewport={"width": 360, "height": 800})
+            try:
+                page.goto(self.base + entry)
+                if entry == "index.html":
+                    page.locator("#menu-toggle").click()
+                    page.locator("#primary-links a[href='atlas.html']").click()
+                form = page.locator("#mission-form")
+                expect(form).to_be_visible()
+                form.locator("textarea").fill("MOA crédit IMX anglais")
+                form.locator("button").click()
+                result = page.locator("#mission-result")
+                expect(result).to_contain_text("3 compétence(s) documentée(s) sur 4")
+                expect(result).to_contain_text("À confirmer")
+                form.locator("textarea").fill("Python Kubernetes")
+                form.locator("button").click()
+                expect(result).to_contain_text("Aucune compétence reconnue")
+                expect(result).not_to_contain_text("3 compétence(s)")
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 361)
+            finally:
+                page.close()
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
