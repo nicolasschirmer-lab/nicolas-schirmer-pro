@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true});try{
 const page=await browser.newPage({viewport:{width:390,height:844}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
-const base='http://127.0.0.1:4173/';
+const base=process.env.SITE_BASE||'http://127.0.0.1:4173/';
 for(const width of [360,768,1280]){
 await page.setViewportSize({width,height:850});
 for(const route of ['', 'parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire']){
