@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Preview: HTML noindex remains active until publication approval.
