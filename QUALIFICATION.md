@@ -54,3 +54,9 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - GO technique limité au commit 031392db0abda57d9722130ac9ab952930cbeef1 ; NO-GO publication. IQC composite non calculé faute de mesures complètes.
 
 - Complément : run 52992121366 terminé avec succès ; confidentialité FAQ, matching, absence de résultat résiduel, navigation et retour arrière validés sur le périmètre testé. GO technique au commit dc53137a30f9b0e5661340d3f0f6f23df7026940 ; publication toujours NO-GO.
+
+## Qualification reproductibilité, accessibilité et préfixe Pages
+
+- Run [52993483522](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522), commit 29519d5bda6b5cf437380284885e14a12049a1f4 : succès complet, npm ci, compilation SSG, SEO, recette navigateur à la racine et sous /nicolas-schirmer-pro/.
+- 9 routes x 3 largeurs pour chaque base, clavier et focus, lecture/pause audio, calculateurs, Atlas, 9 liens internes par base. 8/8 couples de tokens contrastés (6.60 à 15.27:1, seuil 4.5:1). Correction du calcul hex abrégé validée. Pas de certification WCAG exhaustive.
+- Lockfile version 3 commité ; CI lecture seule. GO technique sur le périmètre testé ; NO-GO publication réelle : Pages, autorisation, smoke test public, IQC composite et parité exhaustive restent ouverts.
