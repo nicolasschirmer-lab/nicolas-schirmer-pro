@@ -18,6 +18,12 @@ assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute
 assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
 console.log('PASS SEO preview',route||'home');
 }
+const sitemap=fs.readFileSync('dist/site/browser/sitemap.xml','utf8');
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),routes.map(route=>base+(route?route+'/':'')));
+const robots=fs.readFileSync('dist/site/browser/robots.txt','utf8');
+assert.match(robots,/User-agent: \*/);
+assert.match(robots,/Allow: \//);
+console.log('PASS sitemap and preview robots');
 assert.ok(fs.statSync('dist/site/browser/assets/blue-note-for-atlas.mp3').size>0);
 console.log('PASS audio asset');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
