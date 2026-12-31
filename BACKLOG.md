@@ -27,3 +27,14 @@ Pilotage BA Banking Assistant / Sentinelle : exigences, qualification, anomalies
 Suivi opérationnel : [issue #1](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/issues/1).
 
 - ANO-05 (bloquante, ouverte) : le site répond HTTP 404. Le nouveau job publication échoue à configure-pages (Get Pages site failed / Not Found) ; choisir GitHub Actions dans Settings > Pages, relancer et contrôler le contenu public. [Preuve](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52884748689/job/163722249255).
+
+## Atlas V2 — Lot rapprochement de missions
+| ID | User story | Acceptation | Statut |
+|---|---|---|---|
+| WEB-61 | En tant que recruteur, analyser une offre | Formulaire local, limite 6000 caractères | Développé, qualification en attente |
+| WEB-62 | Comprendre les correspondances | Compétences documentées, preuves, inconnues, aucun score inventé | Développé, qualification en attente |
+| WEB-64 | Protéger le texte de mission | Pas de transmission ni persistance applicative | Développé, contrôle à compléter |
+| WEB-66 | Qualifier Atlas | Quatre tests unitaires et scénario navigateur direct/navigation interne | Tests écrits, CI à vérifier |
+| WEB-67 | Évaluer la pertinence | Corpus représentatif, négations, niveaux, exigences obligatoires | À faire |
+
+Sentinelle : risque ouvert de faux positifs lexicaux ; pas de décision automatique de recrutement. Publication bloquée tant que la qualification et Pages ne sont pas validés. Synchronisation interface BA Assistant non attestée.
