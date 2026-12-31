@@ -57,5 +57,23 @@ const contrast=await page.evaluate(()=>{
  return pairs.map(([a,b])=>{const x=lum(css.getPropertyValue('--color-'+a)),y=lum(css.getPropertyValue('--color-'+b));return {pair:a+'/'+b,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}});
 });
 for(const {pair,ratio} of contrast){assert.ok(ratio>=4.5,pair+' contrast '+ratio);console.log('PASS contrast '+pair+' '+ratio.toFixed(2))}
+const routes=['','parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire'];
+const seen=new Set();
+for(const route of routes){
+ await page.goto(base+(route?route+'/':''));
+ const links=await page.locator('a[href]').evaluateAll(nodes=>nodes.map(a=>({raw:a.getAttribute('href'),url:a.href})));
+ for(const {raw,url} of links){
+  if(!raw||raw.startsWith('#'))continue;
+  const target=new URL(url);
+  if(target.origin!==new URL(base).origin)continue;
+  assert.ok(target.pathname.startsWith(new URL(base).pathname),'Link escapes deployment prefix: '+url);
+  target.hash='';
+  if(seen.has(target.href))continue;
+  seen.add(target.href);
+  const response=await page.request.get(target.href);
+  assert.equal(response.status(),200,'Broken internal link '+target.href);
+ }
+}
+console.log('PASS internal links '+seen.size);
 assert.deepEqual(errors,[]);console.log('PASS calculators and Atlas');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
