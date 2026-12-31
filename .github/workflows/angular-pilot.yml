@@ -45,6 +45,7 @@ jobs:
           python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/site/browser &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node tests/browser.cjs
+          node tests/seo.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: angular-pilot
