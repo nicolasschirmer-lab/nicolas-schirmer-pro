@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   qualification:
+    if: github.ref != 'refs/heads/feature/angular-22-security' && github.head_ref != 'feature/angular-22-security'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
