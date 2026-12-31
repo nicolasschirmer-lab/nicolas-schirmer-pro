@@ -1,3 +1,5 @@
+import {SiteSeo} from './site-seo';
+import {TitleStrategy} from '@angular/router';
 import {siteRoutes} from './site-routes';
 import {Component} from '@angular/core';
 import {bootstrapApplication} from '@angular/platform-browser';
@@ -7,4 +9,4 @@ import {SiteHeader,SiteHero,SiteFooter} from './site-components';
 class HomePage {}
 @Component({selector:'app-root',standalone:true,imports:[SiteHeader,RouterOutlet,SiteFooter],template:`<site-header/><main id="contenu" tabindex="-1"><router-outlet/></main><site-footer/>`})
 class AppComponent {}
-bootstrapApplication(AppComponent,{providers:[provideRouter(siteRoutes(HomePage),withHashLocation())]}).catch(console.error);
+bootstrapApplication(AppComponent,{providers:[{provide:TitleStrategy,useClass:SiteSeo},provideRouter(siteRoutes(HomePage),withHashLocation())]}).catch(console.error);
