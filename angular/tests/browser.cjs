@@ -33,5 +33,22 @@ await page.locator('#mission-text').fill('Python Kubernetes');await page.locator
 await page.goto(base);await page.getByRole('navigation',{name:'Navigation principale'}).getByRole('link',{name:'Applications',exact:true}).click();
 await page.locator('#factor-form').waitFor();assert.equal(await page.getByRole('navigation').getByRole('link',{name:'Applications',exact:true}).getAttribute('aria-current'),'page');
 await page.goBack();await page.getByRole('navigation').getByRole('link',{name:'Accueil',exact:true}).waitFor();assert.equal(await page.getByRole('navigation').getByRole('link',{name:'Accueil',exact:true}).getAttribute('aria-current'),'page');
+await page.goto(base);
+await page.keyboard.press('Tab');
+assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),'Aller au contenu');
+await page.keyboard.press('Enter');
+assert.equal(await page.evaluate(()=>document.activeElement.id),'contenu');
+for(const route of ['', 'atlas/', 'credit-bancaire/']){
+ await page.goto(base+route);
+ const audio=page.locator('audio');
+ const url=await audio.locator('source').evaluate(s=>s.src);
+ const response=await page.request.get(url);
+ assert.equal(response.status(),200);
+ assert.ok((await response.body()).length>1000);
+ await audio.evaluate(a=>{a.muted=true;a.load()});
+ await audio.evaluate(a=>a.play());
+ assert.equal(await audio.evaluate(a=>a.paused),false);
+ await audio.evaluate(a=>a.pause());
+}
 assert.deepEqual(errors,[]);console.log('PASS calculators and Atlas');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
