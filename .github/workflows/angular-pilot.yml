@@ -1,7 +1,7 @@
 name: Angular pilot
 on:
   push:
-    branches: [feature/angular-migration]
+    branches: [feature/angular-migration, feature/angular-22-security]
   pull_request:
     paths: ['angular/**', '.github/workflows/angular-pilot.yml']
 permissions:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - name: Verify static HTML output
