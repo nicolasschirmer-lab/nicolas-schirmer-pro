@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "revision": 41,
+  "observedOn": "2026-12-31",
+  "sourceBlob": "54262c81a4ec3aadb9977aa3006b865f6aa029ee",
+  "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/data/portfolio-registry.js",
+  "project": {
+    "id": "site-professionnel",
+    "name": "Site professionnel Nicolas Schirmer",
+    "coverage": "documented",
+    "items": [
+      {
+        "ref": "PRO-ANG-01",
+        "title": "Socle Angular 22",
+        "priority": "P1",
+        "status": "Build et lockfile validés",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "roadmapSprint": 1,
+        "criteria": "Build reproductible",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-02",
+        "title": "Design System commun",
+        "priority": "P1",
+        "status": "Contrastes et responsive validés ; parité exhaustive restante",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "roadmapSprint": 2,
+        "criteria": "Parité visuelle, accessibilité",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-03",
+        "title": "Neuf pages",
+        "priority": "P1",
+        "status": "9 routes validées ; accueil complet et anciens liens restants",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "roadmapSprint": 3,
+        "criteria": "Parité complète",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-04",
+        "title": "Atlas, audio et calculateurs",
+        "priority": "P1",
+        "status": "Atlas, calculateurs et lecture audio validés",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "roadmapSprint": 4,
+        "criteria": "Non-régression",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-05",
+        "title": "SEO et SSG",
+        "priority": "P1",
+        "status": "Canonical, sitemap, robots et SSG validés en preview",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
+        "roadmapSprint": 5,
+        "criteria": "9 pages indexables après autorisation",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-06",
+        "title": "Qualification IQC",
+        "priority": "P1",
+        "status": "Recette réussie ; IQC composite restant",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "roadmapSprint": 6,
+        "criteria": "Recette mobile/desktop et IQC",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-07",
+        "title": "Sécurité Angular 22",
+        "priority": "P1",
+        "status": "GO candidat : 0 vulnérabilité npm",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
+        "roadmapSprint": 1,
+        "criteria": "Audit global/runtime et tests",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-08",
+        "title": "Reproductibilité",
+        "priority": "P1",
+        "status": "Lockfile et npm ci validés ; tooling de test à verrouiller",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "roadmapSprint": 1,
+        "criteria": "Lockfile et npm ci",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-ANG-09",
+        "title": "Publication Pages",
+        "priority": "P1",
+        "status": "Préfixe simulé validé ; publication bloquée",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "roadmapSprint": 6,
+        "criteria": "Préfixe, HTTP 200, autorisation",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-07",
+        "title": "Contact professionnel",
+        "priority": "P1",
+        "status": "À confirmer",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "roadmapSprint": 3,
+        "criteria": "LinkedIn exact",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-11",
+        "title": "CV public",
+        "priority": "P2",
+        "status": "À faire",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "roadmapSprint": 3,
+        "criteria": "PDF autorisé",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-12",
+        "title": "Search Console",
+        "priority": "P2",
+        "status": "À faire",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "roadmapSprint": 5,
+        "criteria": "Accès propriétaire",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "WEB-67",
+        "title": "Pertinence Atlas",
+        "priority": "P2",
+        "status": "À faire",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "roadmapSprint": 4,
+        "criteria": "Corpus représentatif",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-01",
+        "title": "Profil recruteur",
+        "status": "Partiel",
+        "criteria": "Accueil complet",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-02",
+        "title": "Expertises et cas",
+        "status": "Routes validées",
+        "criteria": "Parité contenu",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-03",
+        "title": "Présentation applications",
+        "status": "Partiel",
+        "criteria": "Prototypes identifiés",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-04",
+        "title": "Calculateurs",
+        "status": "GO périmètre testé",
+        "criteria": "Financement et DSO",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-05",
+        "title": "FAQ Atlas",
+        "status": "GO périmètre testé",
+        "criteria": "FAQ locale",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-06",
+        "title": "Référencement",
+        "status": "SEO technique validé en preview ; indexation non autorisée",
+        "criteria": "Canonical et sitemap",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-08",
+        "title": "Mobile et desktop",
+        "status": "Responsive, clavier, audio et contrastes testés",
+        "criteria": "Clavier contraste audio",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-09",
+        "title": "Déploiement",
+        "status": "Bloqué",
+        "criteria": "HTTP 200",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-10",
+        "title": "CI",
+        "status": "CI complète réussie sur deux bases",
+        "criteria": "Non-régression",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-13",
+        "title": "Suivi BA Assistant",
+        "status": "Registre intégré ; UI non testée",
+        "criteria": "Affichage réel",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "WEB-61",
+        "title": "Analyse offre",
+        "status": "GO scénario testé",
+        "criteria": "Limite 6000",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "WEB-62",
+        "title": "Correspondances",
+        "status": "Partiel",
+        "criteria": "Preuves et inconnues",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "WEB-64",
+        "title": "Confidentialité Atlas",
+        "status": "Refus des données privées testé ; absence de transmission à vérifier",
+        "criteria": "Aucune transmission",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "WEB-66",
+        "title": "Recette Atlas",
+        "status": "Matching, confidentialité et navigation testés avec succès",
+        "criteria": "Corpus et navigation",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/0975780110caa2a099d98dbbd7fae3af15abf019/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "ANO-05",
+        "title": "Pages HTTP 404",
+        "status": "Ouverte bloquante",
+        "criteria": "Configuration Pages",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "ANG-ANO-01",
+        "title": "CI Chromium",
+        "status": "Corrigée",
+        "criteria": "Run réussi",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "ANG-ANO-02",
+        "title": "Audit npm",
+        "status": "Corrigée sur candidat",
+        "criteria": "0 signalement ; lockfile restant",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "A-01",
+        "title": "LinkedIn",
+        "status": "Ouverte",
+        "criteria": "URL exacte",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "A-02",
+        "title": "Accessibilité et audio",
+        "status": "Contrôles ciblés validés ; audit WCAG exhaustif restant",
+        "criteria": "Recette approfondie",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "A-03",
+        "title": "Indexation",
+        "status": "Ouverte",
+        "criteria": "Publication et indexation distinctes",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "A-04",
+        "title": "Copro Optimizer",
+        "status": "À surveiller",
+        "criteria": "Prototype non déployé",
+        "priority": "P1",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/1822c57ab1359ef07bda7adcbe5e4e1d00a6d516/BACKLOG.md",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "PRO-DOC-DTC",
+        "title": "Conception technique",
+        "priority": "P1",
+        "status": "Actualisé — référentiel de travail",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/docs/DTC.md",
+        "owner": "Architecte",
+        "criteria": "Traçabilité de la qualification Angular"
+      },
+      {
+        "ref": "PRO-DOC-SFG",
+        "title": "Spécifications fonctionnelles générales",
+        "priority": "P1",
+        "status": "Actualisé — référentiel de travail",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/docs/SFG.md",
+        "owner": "Architecte",
+        "criteria": "Traçabilité de la qualification Angular"
+      },
+      {
+        "ref": "PRO-DOC-SFD",
+        "title": "Spécifications fonctionnelles détaillées",
+        "priority": "P1",
+        "status": "Actualisé — référentiel de travail",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/docs/SFD.md",
+        "owner": "Architecte",
+        "criteria": "Traçabilité de la qualification Angular"
+      },
+      {
+        "ref": "PRO-DOC-STG",
+        "title": "Stratégie de tests générale",
+        "priority": "P1",
+        "status": "Actualisé — référentiel de travail",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/docs/STG.md",
+        "owner": "Architecte",
+        "criteria": "Traçabilité de la qualification Angular"
+      },
+      {
+        "ref": "PRO-DOC-STD",
+        "title": "Spécifications de tests détaillées",
+        "priority": "P1",
+        "status": "Actualisé — référentiel de travail",
+        "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/docs/STD.md",
+        "owner": "Architecte",
+        "criteria": "Traçabilité de la qualification Angular"
+      }
+    ],
+    "source": "https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/blob/766bd44f7a511de84de6739aa862d00f503829a2/QUALIFICATION.md"
+  }
+}
