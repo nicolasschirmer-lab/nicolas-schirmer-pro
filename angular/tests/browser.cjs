@@ -52,7 +52,7 @@ for(const route of ['', 'atlas/', 'credit-bancaire/']){
 }
 const contrast=await page.evaluate(()=>{
  const css=getComputedStyle(document.documentElement);
- const lum=hex=>{const c=hex.trim().replace('#','').match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const lum=hex=>{const raw=hex.trim().replace('#','');const full=raw.length===3?[...raw].map(x=>x+x).join(''):raw;if(!/^[0-9a-f]{6}$/i.test(full))throw Error('Invalid color token '+hex);const c=full.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  const pairs=[['ink','surface'],['ink','background'],['muted','surface'],['muted','background'],['accent','surface'],['accent','background'],['danger','surface'],['success','surface']];
  return pairs.map(([a,b])=>{const x=lum(css.getPropertyValue('--color-'+a)),y=lum(css.getPropertyValue('--color-'+b));return {pair:a+'/'+b,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}});
 });
