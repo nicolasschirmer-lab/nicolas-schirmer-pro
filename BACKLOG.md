@@ -11,17 +11,19 @@ Pilotage BA Banking Assistant / Sentinelle : exigences, qualification, anomalies
 | PRO-05 | Interroger Atlas | FAQ locale, repli et refus des informations privées | Qualifié localement | 2 tests Node |
 | PRO-06 | Trouver le profil via moteur de recherche | Métadonnées, URLs canoniques, sitemap, robots | Qualifié structurellement | Test Python ; indexation non garantie |
 | PRO-07 | Contacter Nicolas | Lien professionnel exact et accessible | À confirmer | URL LinkedIn à valider |
-| PRO-08 | Consulter sur mobile et desktop | Navigation, clavier, calculs, FAQ et audio | À qualifier sur navigateur | Recette E2E à exécuter |
-| PRO-09 | Déployer sur GitHub Pages | HTTP 200, neuf pages accessibles | En cours | Publication et vérification à effectuer |
-| PRO-10 | Contrôler les régressions | CI automatique et résultats visibles | Qualifié | [Run GitHub Actions 1](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52881168777) |
+| PRO-08 | Consulter sur mobile et desktop | Navigation, clavier, calculs, FAQ et audio | Partiellement qualifié | Chromium 4/4 ; clavier/contraste/audio à compléter |
+| PRO-09 | Déployer sur GitHub Pages | HTTP 200, neuf pages accessibles | Bloqué (ANO-05) | HTTP 404 ; configuration Pages requise |
+| PRO-10 | Contrôler les régressions | CI automatique et résultats visibles | Tests qualifiés | [Run CI/CD](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52884748689), 12/12 ; job publication en échec |
 | PRO-11 | Fournir un CV téléchargeable | PDF autorisé pour publication, contrôlé et accessible | À faire | Validation du CV public avant diffusion |
 | PRO-12 | Référencer dans Google Search Console | Propriété vérifiée et sitemap soumis | À faire | Accès propriétaire requis |
-| PRO-13 | Suivre ce projet dans BA Banking Assistant | Backlog, tests et anomalies synchronisés | À faire | Import dans BA Banking Assistant |
+| PRO-13 | Suivre ce projet dans BA Banking Assistant | Backlog, tests et anomalies synchronisés | Suivi documentaire synchronisé | Import dans interface BA non attesté |
 
 ## Anomalies et risques ouverts
 - A-01 : URL LinkedIn non vérifiée. Valider le profil exact avant diffusion auprès des recruteurs.
-- A-02 : recette navigateur non exécutée si moteur absent ; aucun statut de qualification globale avant validation.
+- A-02 : recette Chromium réussie ; contrôle visuel, clavier, contraste et audio encore partiels.
 - A-03 : indexation Google et publication Pages distinctes du commit GitHub.
 - A-04 : Copro Optimizer présenté comme projet, pas comme service déployé.
 
 Suivi opérationnel : [issue #1](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/issues/1).
+
+- ANO-05 (bloquante, ouverte) : le site répond HTTP 404. Le nouveau job publication échoue à configure-pages (Get Pages site failed / Not Found) ; choisir GitHub Actions dans Settings > Pages, relancer et contrôler le contenu public. [Preuve](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52884748689/job/163722249255).
