@@ -38,3 +38,15 @@ Suivi opérationnel : [issue #1](https://github.com/nicolasschirmer-lab/nicolas-
 | WEB-67 | Évaluer la pertinence | Corpus représentatif, négations, niveaux, exigences obligatoires | À faire |
 
 Sentinelle : risque ouvert de faux positifs lexicaux ; pas de décision automatique de recrutement. Publication bloquée tant que la qualification et Pages ne sont pas validés. Synchronisation interface BA Assistant non attestée.
+
+## Migration Angular — pilote isolé
+| ID | Exigence | Acceptation | Statut |
+|---|---|---|---|
+| PRO-ANG-01 | Socle Angular 21 / TypeScript | Build reproductible, lockfile, CI | Initialisé, build non vérifié |
+| PRO-ANG-02 | Design System commun | Navigation, composants accessibles, identité conservée | À faire |
+| PRO-ANG-03 | Migrer les neuf pages | Parité fonctionnelle, liens historiques conservés | Pilote accueil minimal |
+| PRO-ANG-04 | Migrer Atlas, audio et calculateurs | Tests de non-régression | À faire |
+| PRO-ANG-05 | SEO | Prérendu, canonical, sitemap, métadonnées par page | À faire |
+| PRO-ANG-06 | Qualification | IQC avant/après, mobile, accessibilité, rollback, Sentinelle | À faire |
+
+Le pilote est noindex, non publié; main inchangée. Version Angular choisie par le Tech Lead, compatibilité à vérifier. Publication Pages toujours bloquée indépendamment de la migration.
