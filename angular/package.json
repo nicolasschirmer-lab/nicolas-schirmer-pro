@@ -3,8 +3,7 @@
   "private": true,
   "scripts": {
     "build": "ng build",
-    "start": "ng serve",
-    "prebuild": "node -e \"const fs=require('node:fs');fs.mkdirSync('public/assets',{recursive:true});fs.copyFileSync('../assets/blue-note-for-atlas.mp3','public/assets/blue-note-for-atlas.mp3')\""
+    "start": "ng serve"
   },
   "dependencies": {
     "@angular/core": "22.3.2",
