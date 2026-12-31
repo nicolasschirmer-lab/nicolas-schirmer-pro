@@ -52,3 +52,5 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Run [52992121366](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52992121366) : recette Atlas enrichie et navigation en attente de résultat au moment de la rédaction.
 - Audio déplacé sans modification du blob Git. Pipeline historique isolé sur la branche Angular. Couverture historique complète non démontrée.
 - GO technique limité au commit 031392db0abda57d9722130ac9ab952930cbeef1 ; NO-GO publication. IQC composite non calculé faute de mesures complètes.
+
+- Complément : run 52992121366 terminé avec succès ; confidentialité FAQ, matching, absence de résultat résiduel, navigation et retour arrière validés sur le périmètre testé. GO technique au commit dc53137a30f9b0e5661340d3f0f6f23df7026940 ; publication toujours NO-GO.
