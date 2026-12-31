@@ -50,5 +50,12 @@ for(const route of ['', 'atlas/', 'credit-bancaire/']){
  assert.equal(await audio.evaluate(a=>a.paused),false);
  await audio.evaluate(a=>a.pause());
 }
+const contrast=await page.evaluate(()=>{
+ const css=getComputedStyle(document.documentElement);
+ const lum=hex=>{const c=hex.trim().replace('#','').match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const pairs=[['ink','surface'],['ink','background'],['muted','surface'],['muted','background'],['accent','surface'],['accent','background'],['danger','surface'],['success','surface']];
+ return pairs.map(([a,b])=>{const x=lum(css.getPropertyValue('--color-'+a)),y=lum(css.getPropertyValue('--color-'+b));return {pair:a+'/'+b,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}});
+});
+for(const {pair,ratio} of contrast){assert.ok(ratio>=4.5,pair+' contrast '+ratio);console.log('PASS contrast '+pair+' '+ratio.toFixed(2))}
 assert.deepEqual(errors,[]);console.log('PASS calculators and Atlas');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
