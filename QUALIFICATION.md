@@ -36,3 +36,10 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Run 52987606970 : 9 routes pré-rendues, 36 contrôles statiques et 14 contrôles navigateur réussis ; initial 233.56 kB / transfert estimé 64.56 kB contre 250.33 / 68.60 auparavant.
 - Run 52987963105 : qualification réussie ; audit global 24 (19 modérées, 5 élevées), audit --omit=dev 0. ANG-ANO-01 validée ; ANG-ANO-02 ouverte pour chaîne de build. Angular CLI/build 22.3.2 proposé par npm, changement majeur à qualifier séparément ; aucune mise à jour forcée.
 - GO périmètre testé, NO-GO publication : audit chaîne de build, IQC, base GitHub Pages et autorisation restent à traiter.
+
+
+### Candidat Angular 22 — qualification du 31/12/2026
+- Run 52988363304, commit 55e11377d2e5b6c436de63a74b9285e5ef3ac113 : succès compilation, 9 routes SSG, contrôles statiques et navigateur (50 contrôles planifiés).
+- Audit npm global et --omit=dev : 0 vulnérabilité signalée, contre 24 globales auparavant. ANG-ANO-02 corrigée sur le candidat uniquement, sous réserve de reproductibilité.
+- Initial 238.16 kB (+1.97% vs 233.56), transfert estimé 65.53 kB (+1.50%). Objectif de poids non atteint, compromis accepté par Architecte pour la sécurité.
+- GO technique candidat sur périmètre testé ; NO-GO publication : lockfile reproductible, parité visuelle/fonctionnelle complète, IQC et GitHub Pages à qualifier. Aucun merge.
