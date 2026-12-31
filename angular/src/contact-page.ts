@@ -1,0 +1,3 @@
+import {Component} from '@angular/core';
+@Component({selector:'contact-page',standalone:true,template:`<section class="page-head"><div class="wrap"><p class="eyebrow">Contact</p><h1>Échangeons sur votre projet</h1><p>Pour une mission ou un échange professionnel en Île-de-France.</p></div></section><section class="section contact" id="contact"><div class="wrap"><p class="eyebrow">Contact professionnel</p><h2>Parlons de votre prochain projet.</h2><p class="intro">À l’écoute d’opportunités Business Analyst, MOA bancaire et administration fonctionnelle IMX en Île-de-France.</p><div class="actions"><a class="button" href="https://www.linkedin.com/in/nicolas-schirmer/">Contacter Nicolas sur LinkedIn →</a></div></div></section>`})
+export class ContactPage {}
