@@ -1,13 +1,13 @@
-name: Qualification du site
+name: Qualification historique (rollback)
 on:
   push:
-  pull_request:
+    branches: ['backup/legacy-before-angular-20261231', 'feature/atlas-matching']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   qualification:
-    if: github.ref != 'refs/heads/feature/angular-22-security' && github.head_ref != 'feature/angular-22-security'
+    if: startsWith(github.ref, 'refs/heads/backup/') || github.ref == 'refs/heads/feature/atlas-matching'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -23,58 +23,3 @@ jobs:
       - run: python3 -m playwright install --with-deps chromium
       - run: python3 tests/test_browser.py
 
-  publication:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: qualification
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - name: Préparer uniquement les fichiers publics
-        run: |
-          set -euo pipefail
-          mkdir -p _site/assets
-          cp -- *.html robots.txt sitemap.xml .nojekyll _site/
-          cp -- assets/style.css assets/site.js assets/atlas-matching.js assets/blue-note-for-atlas.mp3 _site/assets/
-          test -f _site/index.html
-          test "$(find _site -maxdepth 1 -name '*.html' | wc -l)" -eq 9
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: _site
-      - name: Publier GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Vérifier les fichiers réellement publiés
-        env:
-          PUBLIC_URL: https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
-        run: |
-          set -euo pipefail
-          tmp=$(mktemp)
-          trap 'rm -f "$tmp"' EXIT
-          verify() {
-            local path="$1" source="$2" status
-            for attempt in 1 2 3 4 5 6; do
-              if status=$(curl --silent --show-error --location --max-time 30 --output "$tmp" --write-out '%{http_code}' "${PUBLIC_URL}${path}") &&
-                 [ "$status" = 200 ] && cmp -s "$tmp" "$source"; then
-                printf 'OK HTTP 200 + contenu identique : %s\n' "${path:-/}"
-                return 0
-              fi
-              echo "Tentative $attempt : ${path:-/} HTTP ${status:-indisponible} ou contenu différent"
-              if [ "$attempt" -lt 6 ]; then sleep 10; fi
-            done
-            return 1
-          }
-          verify "" _site/index.html
-          for file in _site/*.html _site/robots.txt _site/sitemap.xml _site/assets/*; do
-            verify "${file#_site/}" "$file"
-          done
