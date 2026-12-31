@@ -30,3 +30,9 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - ANG-ANO-02 : npm signale 19 vulnérabilités modérées et 6 élevées ; analyse des dépendances et de leur exposition requise. Rapport JSON prévu en artefact.
 - Qualification historique : run 52986434639 réussi ; ne couvre pas le pilote Angular.
 - IQC non mesuré ; NO-GO publication ; aucun déploiement.
+
+
+### Qualification SSG et sécurité — 31/12/2026
+- Run 52987606970 : 9 routes pré-rendues, 36 contrôles statiques et 14 contrôles navigateur réussis ; initial 233.56 kB / transfert estimé 64.56 kB contre 250.33 / 68.60 auparavant.
+- Run 52987963105 : qualification réussie ; audit global 24 (19 modérées, 5 élevées), audit --omit=dev 0. ANG-ANO-01 validée ; ANG-ANO-02 ouverte pour chaîne de build. Angular CLI/build 22.3.2 proposé par npm, changement majeur à qualifier séparément ; aucune mise à jour forcée.
+- GO périmètre testé, NO-GO publication : audit chaîne de build, IQC, base GitHub Pages et autorisation restent à traiter.
