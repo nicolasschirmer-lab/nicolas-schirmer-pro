@@ -30,10 +30,16 @@ jobs:
           done
       - run: npm install --no-save playwright@1.51.1
       - run: npm audit --json > npm-audit.json || true
+      - run: npm audit --omit=dev --json > npm-audit-runtime.json || true
+      - name: Summarize dependency findings
+        run: |
+          node -e 'for(const f of ["npm-audit.json","npm-audit-runtime.json"]){const a=require("./"+f);console.log(f,JSON.stringify(a.metadata?.vulnerabilities));for(const [n,v] of Object.entries(a.vulnerabilities??{}))console.log(n,v.severity,"direct="+v.isDirect,"fix="+JSON.stringify(v.fixAvailable));if(a.error)throw Error(JSON.stringify(a.error));}'
       - uses: actions/upload-artifact@v4
         with:
           name: angular-dependency-audit
-          path: angular/npm-audit.json
+          path: |
+            angular/npm-audit.json
+            angular/npm-audit-runtime.json
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/site/browser &
