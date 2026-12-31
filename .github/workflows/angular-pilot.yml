@@ -46,6 +46,14 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node tests/browser.cjs
           node tests/seo.cjs
+      - name: Verify GitHub Pages subpath without deployment
+        run: |
+          npm run build -- --base-href /nicolas-schirmer-pro/
+          mkdir -p /tmp/pages-preview
+          ln -s "$PWD/dist/site/browser" /tmp/pages-preview/nicolas-schirmer-pro
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/pages-preview &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/nicolas-schirmer-pro/ >/dev/null && break; sleep 1; done
+          SITE_BASE=http://127.0.0.1:4174/nicolas-schirmer-pro/ node tests/browser.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: angular-pilot
