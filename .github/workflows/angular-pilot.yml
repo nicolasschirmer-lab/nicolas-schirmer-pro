@@ -1,0 +1,25 @@
+name: Angular pilot
+on:
+  push:
+    branches: [feature/angular-migration]
+  pull_request:
+    paths: ['angular/**', '.github/workflows/angular-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: angular
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angular-pilot
+          path: angular/dist/site
