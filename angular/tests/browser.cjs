@@ -4,14 +4,23 @@ const assert=require('node:assert/strict');
 const page=await browser.newPage({viewport:{width:390,height:844}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const base='http://127.0.0.1:4173/';
+for(const width of [360,768,1280]){
+await page.setViewportSize({width,height:850});
 for(const route of ['', 'parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire']){
  await page.goto(base+(route?route+'/':''));await page.locator('main h1').waitFor();
  assert.equal(await page.locator('main h1').count(),1,route);
- console.log('PASS route '+(route||'home'));
-}
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width+' '+route);
+ assert.equal(await page.locator('audio').evaluate(a=>a.paused&&!a.autoplay),true);
+ assert.equal(await page.locator('html').getAttribute('lang'),'fr');
+ assert.equal(await page.locator('#contenu').count(),1);
+ assert.equal(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size}),true);
+ console.log('PASS responsive route '+width+' '+(route||'home'));
+}}
+await page.setViewportSize({width:360,height:800});
 await page.goto(base+'applications/');await page.locator('#factor-form').waitFor();
 await page.locator('[name=invoice]').fill('20000');await page.locator('#factor-form button').click();
 assert.match(await page.locator('#factor-result').innerText(),/18\s?000/);
+await page.locator('[name=rate]').fill('101');assert.equal(await page.locator('[name=rate]').evaluate(e=>e.checkValidity()),false);
 await page.locator('[name=receivables]').fill('100');await page.locator('[name=sales]').fill('1000');await page.locator('[name=days]').fill('360');await page.locator('#dso-form button').click();
 assert.match(await page.locator('#dso-result').innerText(),/36 jours/);
 await page.goto(base+'atlas/');await page.locator('#chat-form input').fill('IMX');await page.locator('#chat-form button').click();assert.match(await page.locator('#chat-history').innerText(),/LBPLF|La Banque Postale/);
