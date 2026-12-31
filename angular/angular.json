@@ -13,10 +13,12 @@
             "index": "src/index.html",
             "tsConfig": "tsconfig.json",
             "outputPath": "dist/site",
-            "baseHref": "./",
+            "baseHref": "/",
             "styles": [
               "src/design-tokens.css"
-            ]
+            ],
+            "server": "src/main.server.ts",
+            "outputMode": "static"
           }
         },
         "serve": {
