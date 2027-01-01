@@ -1,11 +1,12 @@
 import {Component} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {RequirementsDemo} from './requirements-demo';
+import {ModelingDemo} from './modeling-demo';
 
 @Component({
  selector:'showcase-page',
  standalone:true,
- imports:[RouterLink,RequirementsDemo],
+ imports:[RouterLink,RequirementsDemo,ModelingDemo],
  template:`
  <section aria-labelledby="showcase-title">
    <p>Portfolio professionnel · Banque et innovation</p>
@@ -29,6 +30,7 @@ import {RequirementsDemo} from './requirements-demo';
    </div>
  </section>
  <requirements-demo/>
+ <modeling-demo/>
  <section aria-labelledby="method-title">
    <h2 id="method-title">Une démarche structurée</h2>
    <p>Comprendre le besoin, formaliser les règles métier, concevoir, tester et documenter. L’IA assiste cette démarche sans se substituer à la validation humaine.</p>
