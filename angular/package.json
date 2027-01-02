@@ -2,8 +2,9 @@
   "name": "nicolas-schirmer-pro-angular",
   "private": true,
   "scripts": {
-    "build": "ng build",
-    "start": "ng serve"
+    "build": "ng build site",
+    "build:showcase": "ng build showcase",
+    "start": "ng serve site"
   },
   "dependencies": {
     "@angular/core": "22.3.2",
