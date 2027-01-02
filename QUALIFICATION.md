@@ -60,3 +60,25 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Run [52993483522](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522), commit 29519d5bda6b5cf437380284885e14a12049a1f4 : succès complet, npm ci, compilation SSG, SEO, recette navigateur à la racine et sous /nicolas-schirmer-pro/.
 - 9 routes x 3 largeurs pour chaque base, clavier et focus, lecture/pause audio, calculateurs, Atlas, 9 liens internes par base. 8/8 couples de tokens contrastés (6.60 à 15.27:1, seuil 4.5:1). Correction du calcul hex abrégé validée. Pas de certification WCAG exhaustive.
 - Lockfile version 3 commité ; CI lecture seule. GO technique sur le périmètre testé ; NO-GO publication réelle : Pages, autorisation, smoke test public, IQC composite et parité exhaustive restent ouverts.
+
+## 02/01/2027 — Identité MS Banking Consulting
+
+- Candidat Angular uniquement : marque dans l’en-tête, accueil, pied, titres et Open Graph. Identité personnelle, parcours, contact et routes conservés.
+- Contrôles Playwright ajoutés sur les neuf routes (SSR sans JavaScript, navigateur avec JavaScript et préfixe Pages). CI à vérifier sur la PR de branding, puis revue visuelle et qualification indépendante.
+- La capture du sponsor indique Pages en ligne et source GitHub Actions ; elle ne prouve pas l’identité du paquet Angular effectivement servi. Le verdict de publication reste inchangé faute de preuve du paquet public et d’autorisation.
+- Aucun verdict GO sur ce nouvel incrément avant exécution ; disponibilité juridique et domaines non attestés.
+
+- Compatibilité : les huit liens historiques `.html` ont été relevés sur le site effectivement publié le 02/01/2027. Ajout d’alias statiques à destination des routes Angular, avec contrôle du contenu, de la redirection et des canoniques. Nouvelle qualification requise sur le commit qui les introduit.
+
+## 02/01/2027 — Vérification des preuves CI du candidat MS Banking Consulting
+
+- Commit applicatif `3cb5e59b291f24413dd8a962e86d7a8de1c2cf88`, PR #5 : [run 53223965743](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/53223965743), job build réussi ; publication délibérément ignorée (PR, pas de lancement manuel sur main).
+- Journaux consultés : 9 HTML statiques ; 9 routes × 3 largeurs × 2 bases (54 contrôles responsive), 8 couples de contraste par base, 9 liens internes par base, 8 alias historiques par base, calculatrices et Atlas. SEO SSR, canoniques des alias, robots/sitemap et audio contrôlés. Les scripts exécutés contrôlent également MS Banking Consulting, l’expérience 25+ ans et l’URL LinkedIn confirmée par Nicolas.
+- Artefact `angular-pages-verified` disponible (ID 18435033477), associé au commit applicatif testé. Audit JSON global et runtime : zéro signalement ; le journal de l’installation additionnelle de Playwright affiche néanmoins « 1 high severity vulnerability ». Écart à analyser sur l’arbre de dépendances de test avant qualification de sécurité globale ; ne pas assimiler l’audit JSON à une absence certifiée de risque.
+- GO pour les contrôles CI effectivement exécutés ; qualification globale et publication restent NO-GO : revue visuelle et parité exhaustive, IQC, analyse de l’écart d’audit, autorisation et vérification du contenu public encore nécessaires. Aucune fusion ni publication. Mise à jour documentaire uniquement.
+
+## Palette bleu pastel — 02/01/2027
+- Implémentation candidate c2b286f3ddb87da0340b357bf4f6a98356f52011 ; contrastes calculés à partir des tokens : texte principal/pastel 11,43:1, texte secondaire/pastel 5,61:1, accent/pastel 6,75:1, accent/blanc 8,32:1. Les tests navigateur étendent le contrôle aux surfaces pastel et vérifient les trois fonds effectivement rendus. Exécution CI et revue visuelle à confirmer. Aucun déploiement.
+
+## Correction du nom — 02/01/2027
+Le sponsor confirme **NS Banking Consulting** (initiales Nicolas Schirmer) et non l’ancienne appellation. Le changement couvre le nom éditorial, les métadonnées et les assertions de test. La palette pastel est inchangée (CI du candidat précédent : run 53224548640 réussi). Les preuves historiques portant l’ancienne appellation sont conservées ; une nouvelle qualification du candidat corrigé est requise. L’URL publique et les branches techniques existantes ne sont pas renommées. La PR #6 d’hébergement direct doit être réalignée avant toute bascule : son ancienne cible n’est pas approuvée. Aucun déploiement.

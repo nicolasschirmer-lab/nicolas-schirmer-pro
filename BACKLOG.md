@@ -59,3 +59,21 @@ Le pilote est noindex, non publié; main inchangée. Version Angular choisie par
 | PRO-ANG-09 | Déploiement statique | Préfixe Pages, anciens liens, HTTP 200 | Bloqué Pages ; non publié |
 
 Référence de qualification : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52988363304. GO technique candidat, NO-GO publication. Aucun merge.
+
+## Identité éditoriale — 02/01/2027
+
+| ID | Exigence | Acceptation | Statut |
+|---|---|---|---|
+| PRO-BRAND-01 | Afficher NS Banking Consulting sur le candidat Angular | En-tête, accueil, pied de page, titres et métadonnées des 9 routes ; parcours et contact de Nicolas conservés | Nom NS confirmé ; nouvelle CI et revue visuelle à réaliser |
+| PRO-BRAND-02 | Vérifier disponibilité commerciale | Antériorités à l’identique et similaires, noms de domaine, validation du sponsor avant frais ou lancement | À faire ; aucun achat ni dépôt de marque |
+| PRO-BRAND-03 | Préserver les liens historiques `.html` lors de la bascule | Huit alias statiques avec redirection relative, lien de secours et canonical ; accueil `index.html` conservé ; tests sur les deux bases | CI réussie : huit alias sur les deux bases (run 53223965743) |
+
+Le dépôt, les URL canoniques, le noindex de prévisualisation et la publication restent inchangés. Aucun déploiement.
+
+- PRO-07 : URL LinkedIn exacte confirmée par le sponsor et testée structurellement dans le candidat Angular ; accessibilité externe du profil non attestée.
+- PRO-ANG-08 : `npm ci` et lockfile validés sur le candidat ; audit complémentaire de la chaîne de test nécessaire (écart message npm installation Playwright / audit JSON).
+- PRO-ANG-09 : paquet Pages préparé et vérifié localement sur la CI ; publication Angular non attestée. Voir [run 53223965743](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/53223965743) et QUALIFICATION.md.
+
+- PRO-BRAND-04 (P1) : palette bleu pastel demandée le 02/01/2027. En-tête et accueil #D8EAF8, fond #EDF5FC, pied #E2EFFA, accent #15527B, texte #142D45 ; cartes blanches. Critères : palette appliquée, contrastes texte/fond ≥ 4,5:1 et recette responsive sur les deux bases. Implémenté, tests CI à confirmer sur c2b286f3ddb87da0340b357bf4f6a98356f52011.
+
+- PRO-BRAND-05 : corriger l’appellation NS Banking Consulting (Nicolas Schirmer), préserver l’adresse publique et la palette. Tests à relancer ; PR #6 d’hébergement direct à réaligner (ancienne cible non approuvée).

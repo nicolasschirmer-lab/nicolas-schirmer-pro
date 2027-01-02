@@ -1,3 +1,4 @@
+import {EXPERIENCE_LONG} from './site-brand';
   const norm = (s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   export function answer(question:string){
     const q=norm(question);
@@ -8,7 +9,7 @@
     if(/certif|formation|scrum|pspo/.test(q))return 'Nicolas détient la certification PSPO I (2023), une certification Chef de projet AFOGEC (2004) et un DEA Économie approfondie, option Finance (1997).';
     if(/projet|copro|assistant|sentinelle|application/.test(q))return 'BA Banking Assistant est un prototype d’outillage pour la Business Analysis et la recette. Copro Optimizer est un projet destiné à faciliter l’analyse des charges et contrats des copropriétés. Consultez la rubrique Applications.';
     if(/contact|mission|disponib|recrut|localis|linkedin/.test(q))return 'Nicolas est à l’écoute d’opportunités en Business Analysis, MOA bancaire et administration fonctionnelle IMX en Île-de-France. Vous pouvez le contacter sur LinkedIn depuis la rubrique Contact.';
-    if(/experience|parcours|annee|competence|profil|agile|recette|bpmn/.test(q))return 'Business Analyst et consultant MOA bancaire senior, Nicolas dispose de plus de vingt ans d’expérience. Ses compétences couvrent le cadrage, les ateliers, la conception fonctionnelle, les user stories, la recette et le support applicatif.';
+    if(/experience|parcours|annee|competence|profil|agile|recette|bpmn/.test(q))return `Business Analyst et consultant MOA bancaire senior, Nicolas dispose de ${EXPERIENCE_LONG} d’expérience. Ses compétences couvrent le cadrage, les ateliers, la conception fonctionnelle, les user stories, la recette et le support applicatif.`;
     if(/jazz/.test(q))return 'Le site dispose d’une musique de jazz, activable uniquement à votre demande.';
     return 'Je n’ai pas de réponse validée à cette question. Consultez les rubriques du site ou contactez Nicolas via LinkedIn. Je suis un prototype de FAQ, pas encore un assistant IA.';
   }

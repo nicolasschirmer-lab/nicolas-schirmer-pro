@@ -1,6 +1,8 @@
-# Nicolas Schirmer — Site professionnel
+# NS Banking Consulting — site professionnel de Nicolas Schirmer
 
 Portefeuille professionnel de Business Analyst senior et consultant MOA bancaire, spécialisé en crédit, affacturage et administration fonctionnelle IMX/CODIX.
+
+Identité éditoriale du candidat Angular : NS Banking Consulting, « Conseil bancaire & transformation digitale ». Le nom du dépôt et l’URL GitHub Pages existants sont conservés. Disponibilité juridique et noms de domaine à vérifier avant exploitation commerciale.
 
 Site statique, sans backend. Atlas est une FAQ locale. Les projets et calculateurs présentés sont des prototypes et des démonstrations pédagogiques.
 
