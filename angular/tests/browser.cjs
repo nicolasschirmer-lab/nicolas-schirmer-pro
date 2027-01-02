@@ -18,7 +18,7 @@ await page.setViewportSize({width,height:850});
 for(const route of ['', 'parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire']){
  await page.goto(base+(route?route+'/':''));await page.locator('main h1').waitFor();
  assert.equal(await page.locator('main h1').count(),1,route);
- assert.equal(await page.locator('site-header .brand').innerText(),'MS Banking Consulting');
+ assert.equal(await page.locator('site-header .brand').innerText(),'NS Banking Consulting');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width+' '+route);
  assert.equal(await page.locator('audio').evaluate(a=>a.paused&&!a.autoplay),true);
  assert.equal(await page.locator('html').getAttribute('lang'),'fr');
@@ -93,13 +93,13 @@ for(const route of routes){
 }
 console.log('PASS internal links '+seen.size);
 // Compatibilité des anciens liens publics .html, y compris le lien d'accueil.
-const oldHome=await page.request.get(base+'index.html');assert.equal(oldHome.status(),200);assert.ok((await oldHome.text()).includes('MS Banking Consulting'));
+const oldHome=await page.request.get(base+'index.html');assert.equal(oldHome.status(),200);assert.ok((await oldHome.text()).includes('NS Banking Consulting'));
 for(const route of routes.filter(Boolean)){
  const old=base+route+'.html', target=base+route+'/';
  const alias=await page.request.get(old);assert.equal(alias.status(),200,'Legacy URL '+old);
  assert.ok((await alias.text()).includes('content="0;url=./'+route+'/"'),'Legacy redirect '+route);
  await page.goto(old);await page.waitForURL(target);await page.locator('main h1').waitFor();
- assert.equal(await page.locator('site-header .brand').innerText(),'MS Banking Consulting');
+ assert.equal(await page.locator('site-header .brand').innerText(),'NS Banking Consulting');
  console.log('PASS legacy URL '+route+'.html');
 }
 assert.deepEqual(errors,[]);console.log('PASS calculators and Atlas');
