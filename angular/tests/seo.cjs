@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright');
-const brand='MS Banking Consulting';
+const brand='NS Banking Consulting';
 const routes=['','parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire'];
 const base='https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/';
 (async()=>{const browser=await chromium.launch();try{
