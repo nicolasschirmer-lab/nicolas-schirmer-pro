@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {RouterLink} from '@angular/router';
+
 import {RequirementsDemo} from './requirements-demo';
 import {ModelingDemo} from './modeling-demo';
 import {CreditDemo} from './credit-demo';
@@ -10,13 +10,13 @@ import {AnomalyDemo} from './anomaly-demo';
 @Component({
  selector:'showcase-page',
  standalone:true,
- imports:[RouterLink,RequirementsDemo,ModelingDemo,CreditDemo,FactoringDemo,RecipeDemo,AnomalyDemo],
+ imports:[RequirementsDemo,ModelingDemo,CreditDemo,FactoringDemo,RecipeDemo,AnomalyDemo],
  template:`
  <section aria-labelledby="showcase-title">
    <p>Portfolio professionnel · Banque et innovation</p>
    <h1 id="showcase-title">De l’expertise métier à la conception de solutions</h1>
    <p>25 ans d’expérience professionnelle et une démarche de conception assistée par IA.</p>
-   <nav aria-label="Parcours professionnel"><a routerLink="/parcours">Mon parcours</a><a routerLink="/contact">Me contacter</a></nav>
+   <nav aria-label="Parcours professionnel"><a href="../parcours/">Mon parcours</a><a href="../contact/">Me contacter</a></nav>
  </section>
  <section aria-labelledby="demo-title">
    <h2 id="demo-title">Trois parcours de démonstration</h2>
@@ -46,7 +46,7 @@ import {AnomalyDemo} from './anomaly-demo';
    <h2 id="method-title">Une démarche structurée</h2>
    <p>Comprendre le besoin, formaliser les règles métier, concevoir, tester et documenter. L’IA assiste cette démarche sans se substituer à la validation humaine.</p>
    <p>Les exemples ne constituent ni une offre de financement ni une certification réglementaire.</p>
-   <a routerLink="/contact">Échanger sur une mission</a>
+   <a href="../contact/">Échanger sur une mission</a>
  </section>`,
  styles:[`:host{display:block;min-width:0}.journey-card,.demo-group{border:1px solid var(--color-border);border-radius:var(--radius);padding:clamp(.75rem,2vw,1.5rem);margin-block:1rem;min-width:0;overflow-wrap:anywhere}.demo-group{scroll-margin-top:1rem}.demo-group:focus-visible{outline:3px solid var(--color-accent)}nav{display:flex;flex-wrap:wrap;gap:1rem}@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}.status{color:var(--color-muted);font-size:.875rem}article{min-width:0}a{display:inline-flex;align-items:center;min-height:44px}`]
 })
