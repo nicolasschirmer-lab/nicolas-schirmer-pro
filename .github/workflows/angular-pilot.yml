@@ -19,12 +19,15 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
+      - name: Check showcase source isolation
+        run: node tests/showcase-isolation.cjs
       - run: npm run build
       - run: npm run build:showcase
       - name: Assemble isolated portfolio
         run: |
           set -eu
           test -s dist/showcase/browser/index.html
+          node tests/showcase-artifact.cjs
           test ! -e dist/site/browser/portfolio
           mkdir dist/site/browser/portfolio
           cp -a dist/showcase/browser/. dist/site/browser/portfolio/
