@@ -5,11 +5,12 @@ import {ModelingDemo} from './modeling-demo';
 import {CreditDemo} from './credit-demo';
 import {FactoringDemo} from './factoring-demo';
 import {RecipeDemo} from './recipe-demo';
+import {AnomalyDemo} from './anomaly-demo';
 
 @Component({
  selector:'showcase-page',
  standalone:true,
- imports:[RouterLink,RequirementsDemo,ModelingDemo,CreditDemo,FactoringDemo,RecipeDemo],
+ imports:[RouterLink,RequirementsDemo,ModelingDemo,CreditDemo,FactoringDemo,RecipeDemo,AnomalyDemo],
  template:`
  <section aria-labelledby="showcase-title">
    <p>Portfolio professionnel · Banque et innovation</p>
@@ -35,6 +36,7 @@ import {RecipeDemo} from './recipe-demo';
  <requirements-demo/>
  <modeling-demo/>
  <recipe-demo/>
+ <anomaly-demo/>
  <credit-demo/>
  <factoring-demo/>
  <section aria-labelledby="method-title">
