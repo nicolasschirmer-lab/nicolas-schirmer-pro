@@ -49,12 +49,13 @@ jobs:
           node tests/seo.cjs
       - name: Verify GitHub Pages subpath without deployment
         run: |
-          npm run build -- --base-href /nicolas-schirmer-pro/
+          npm run build -- --base-href /ms-banking-consulting/
           mkdir -p /tmp/pages-preview
-          ln -s "$PWD/dist/site/browser" /tmp/pages-preview/nicolas-schirmer-pro
+          ln -s "$PWD/dist/site/browser" /tmp/pages-preview/ms-banking-consulting
           python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/pages-preview &
-          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/nicolas-schirmer-pro/ >/dev/null && break; sleep 1; done
-          SITE_BASE=http://127.0.0.1:4174/nicolas-schirmer-pro/ node tests/browser.cjs
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/ms-banking-consulting/ >/dev/null && break; sleep 1; done
+          SITE_BASE=http://127.0.0.1:4174/ms-banking-consulting/ node tests/browser.cjs
+          SITE_BASE=http://127.0.0.1:4174/ms-banking-consulting/ node tests/seo.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: angular-pilot
@@ -74,7 +75,7 @@ jobs:
           include-hidden-files: true
 
   publication:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.repository == 'nicolasschirmer-lab/ms-banking-consulting' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -100,7 +101,7 @@ jobs:
         id: deployment
       - name: Vérifier l'intégralité du paquet public
         env:
-          PUBLIC_URL: https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/
+          PUBLIC_URL: https://nicolasschirmer-lab.github.io/ms-banking-consulting/
         run: |
           set -euo pipefail
           tmp=$(mktemp)

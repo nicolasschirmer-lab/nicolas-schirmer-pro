@@ -69,3 +69,9 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Aucun verdict GO sur ce nouvel incrément avant exécution ; disponibilité juridique et domaines non attestés.
 
 - Compatibilité : les huit liens historiques `.html` ont été relevés sur le site effectivement publié le 02/01/2027. Ajout d’alias statiques à destination des routes Angular, avec contrôle du contenu, de la redirection et des canoniques. Nouvelle qualification requise sur le commit qui les introduit.
+
+## Candidat hébergement direct (02/01/2027)
+
+- Le candidat identité/LinkedIn/25+ ans au commit `3cb5e59` a passé [le run 53223965743](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/53223965743) : 54 contrôles route/largeur, 16 parcours d’alias, 9 SEO, 16 contrastes, audits npm global et runtime à zéro signalement ; bundle initial 246,59 kB. Publication volontairement ignorée. Qualification technique de l’ancienne base uniquement ; pas de GO global.
+- Nouveau candidat : préfixe, canoniques, sitemap, alias et vérification de paquet public ciblent `/ms-banking-consulting/`. Le workflow interdit la publication dans le dépôt historique et depuis une branche autre que main. Tester les deux bases racine et nouveau préfixe, puis vérifier le paquet réel après accord.
+- Dépôt cible non accessible via le connecteur au moment du contrôle (404), à confirmer/créer. Disponibilité juridique et domaine personnalisé non confirmés. Aucun déploiement, aucun achat.

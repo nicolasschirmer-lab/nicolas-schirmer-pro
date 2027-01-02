@@ -12,3 +12,6 @@ Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/run
 Sur les neuf routes : marque dans l’en-tête, le pied et le titre ; Open Graph et SSR sans JavaScript conformes. Accueil : H1 de marque, consultant et signature visibles. Préserver les tests de préfixe Pages et de régression.
 
 Contrôler le statut HTTP 200 et le parcours de redirection des huit alias sous `/` et `/nicolas-schirmer-pro/`, ainsi que l’accès à `index.html` ; ne pas confondre alias et redirection HTTP 301.
+
+## Recette nouvelle adresse
+Vérifier navigation, 9 routes, 8 alias `.html`, canonical et sitemap à racine et sous `/ms-banking-consulting/`. Ne pas déployer dans le dépôt historique. Après autorisation, contrôler les réponses publiques et l’identité de chaque fichier du paquet qualifié.
