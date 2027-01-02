@@ -69,3 +69,10 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Aucun verdict GO sur ce nouvel incrément avant exécution ; disponibilité juridique et domaines non attestés.
 
 - Compatibilité : les huit liens historiques `.html` ont été relevés sur le site effectivement publié le 02/01/2027. Ajout d’alias statiques à destination des routes Angular, avec contrôle du contenu, de la redirection et des canoniques. Nouvelle qualification requise sur le commit qui les introduit.
+
+## 02/01/2027 — Vérification des preuves CI du candidat MS Banking Consulting
+
+- Commit applicatif `3cb5e59b291f24413dd8a962e86d7a8de1c2cf88`, PR #5 : [run 53223965743](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/53223965743), job build réussi ; publication délibérément ignorée (PR, pas de lancement manuel sur main).
+- Journaux consultés : 9 HTML statiques ; 9 routes × 3 largeurs × 2 bases (54 contrôles responsive), 8 couples de contraste par base, 9 liens internes par base, 8 alias historiques par base, calculatrices et Atlas. SEO SSR, canoniques des alias, robots/sitemap et audio contrôlés. Les scripts exécutés contrôlent également MS Banking Consulting, l’expérience 25+ ans et l’URL LinkedIn confirmée par Nicolas.
+- Artefact `angular-pages-verified` disponible (ID 18435033477), associé au commit applicatif testé. Audit JSON global et runtime : zéro signalement ; le journal de l’installation additionnelle de Playwright affiche néanmoins « 1 high severity vulnerability ». Écart à analyser sur l’arbre de dépendances de test avant qualification de sécurité globale ; ne pas assimiler l’audit JSON à une absence certifiée de risque.
+- GO pour les contrôles CI effectivement exécutés ; qualification globale et publication restent NO-GO : revue visuelle et parité exhaustive, IQC, analyse de l’écart d’audit, autorisation et vérification du contenu public encore nécessaires. Aucune fusion ni publication. Mise à jour documentaire uniquement.
