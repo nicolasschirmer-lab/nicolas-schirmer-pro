@@ -25,6 +25,7 @@ for(const route of ['', 'parcours','expertises','cas','applications','atlas','co
  assert.equal(await page.locator('#contenu').count(),1);
  await verifyLinkedin(page.locator('site-footer a[href*="linkedin.com"]'));
  if(route==='contact')await verifyLinkedin(page.locator('main a[href*="linkedin.com"]'));
+ if(route===''||route==='parcours'){const content=await page.locator('main').innerText();assert.ok(content.includes('25+ ans'));assert.doesNotMatch(content,/20\+ ans|plus de vingt ans/i);}
  assert.equal(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size}),true);
  console.log('PASS responsive route '+width+' '+(route||'home'));
 }}
@@ -37,7 +38,7 @@ await page.locator('[name=receivables]').fill('100');await page.locator('[name=s
 assert.match(await page.locator('#dso-result').innerText(),/36 jours/);
 await page.goto(base+'atlas/');await page.locator('#chat-form input').fill('IMX');await page.locator('#chat-form button').click();assert.match(await page.locator('#chat-history').innerText(),/LBPLF|La Banque Postale/);
 await page.locator('#mission-text').fill('IMX anglais');await page.locator('#mission-form button').click();assert.match(await page.locator('#mission-result').innerText(),/1 compétence\(s\) documentée\(s\) sur 2/);
-for(const [question,expected] of [['Quel salaire ?',/Je ne communique pas/],['Quel temps fait-il à Tokyo ?',/pas de réponse validée/]]){
+for(const [question,expected] of [['Quelle est son expérience ?',/plus de 25 ans/],['Quel salaire ?',/Je ne communique pas/],['Quel temps fait-il à Tokyo ?',/pas de réponse validée/]]){
  await page.locator('#chat-form input').fill(question);await page.locator('#chat-form button').click();assert.match(await page.locator('#chat-history').innerText(),expected);
 }
 await page.locator('#mission-text').fill('MOA crédit IMX anglais');await page.locator('#mission-form button').click();assert.match(await page.locator('#mission-result').innerText(),/3 compétence\(s\) documentée\(s\) sur 4/);

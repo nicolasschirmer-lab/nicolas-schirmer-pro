@@ -14,7 +14,8 @@ assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute('c
 assert.equal(await page.locator('site-header .brand').innerText(),brand);
 assert.ok((await page.locator('site-footer').innerText()).includes(brand));
 if(!route){assert.equal(await page.locator('main h1').innerText(),brand);assert.ok((await page.locator('main').innerText()).includes('Nicolas Schirmer'));assert.ok((await page.locator('main').innerText()).includes('Conseil bancaire & transformation digitale'));}
-const desc=await page.locator('meta[name=description]').getAttribute('content');assert.ok(desc.trim());assert.ok(!descriptions.has(desc));descriptions.add(desc);
+if(!route||route==='parcours')assert.ok((await page.locator('main').innerText()).includes('25+ ans'));
+const desc=await page.locator('meta[name=description]').getAttribute('content');if(!route)assert.ok(desc.includes('plus de 25 ans'));assert.ok(desc.trim());assert.ok(!descriptions.has(desc));descriptions.add(desc);
 const url=base+(route?route+'/':'');
 assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
 assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),url);
