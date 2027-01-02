@@ -7,3 +7,6 @@ Lockfile v3 versionné, npm ci en lecture seule, build SSG à la racine et sous 
 
 GO technique périmètre testé ; NO-GO publication. Les réserves ci-dessus prévalent sur les mentions historiques.
 Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522
+
+## Décision branding (02/01/2027)
+Centraliser le nom et la signature dans `angular/src/site-brand.ts` ; aligner le document HTML initial et les métadonnées SSR. Conserver routes, URL canonique, dépôt, base-href et conditions de publication.

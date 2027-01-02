@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {chromium}=require('playwright');
+const brand='MS Banking Consulting';
 const routes=['','parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire'];
 const base='https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/';
 (async()=>{const browser=await chromium.launch();try{
@@ -8,7 +9,11 @@ const page=await browser.newPage({javaScriptEnabled:false});const titles=new Set
 for(const route of routes){
 const response=await page.goto('http://127.0.0.1:4173/'+(route?route+'/':''));
 assert.equal(response.status(),200);
-const title=await page.title();assert.ok(title.trim());assert.ok(!titles.has(title));titles.add(title);
+const title=await page.title();assert.ok(title.trim());assert.ok(!titles.has(title));titles.add(title);assert.ok(title.includes(brand),'Missing brand in title: '+route);
+assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute('content'),brand);
+assert.equal(await page.locator('site-header .brand').innerText(),brand);
+assert.ok((await page.locator('site-footer').innerText()).includes(brand));
+if(!route){assert.equal(await page.locator('main h1').innerText(),brand);assert.ok((await page.locator('main').innerText()).includes('Nicolas Schirmer'));assert.ok((await page.locator('main').innerText()).includes('Conseil bancaire & transformation digitale'));}
 const desc=await page.locator('meta[name=description]').getAttribute('content');assert.ok(desc.trim());assert.ok(!descriptions.has(desc));descriptions.add(desc);
 const url=base+(route?route+'/':'');
 assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);

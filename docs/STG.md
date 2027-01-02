@@ -7,3 +7,6 @@ CI npm ci, SSG, Chromium sur 360/768/1280, deux bases URL, SEO sans JavaScript, 
 
 GO technique périmètre testé ; NO-GO publication. Les réserves ci-dessus prévalent sur les mentions historiques.
 Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522
+
+## Recette identité
+Sur les neuf routes : marque dans l’en-tête, le pied et le titre ; Open Graph et SSR sans JavaScript conformes. Accueil : H1 de marque, consultant et signature visibles. Préserver les tests de préfixe Pages et de régression.

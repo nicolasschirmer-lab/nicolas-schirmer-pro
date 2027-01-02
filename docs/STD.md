@@ -7,3 +7,6 @@ Run 52993483522 réussi : 9 routes x 3 largeurs par base, 9 liens par base, 8/8 
 
 GO technique périmètre testé ; NO-GO publication. Les réserves ci-dessus prévalent sur les mentions historiques.
 Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522
+
+## Contrôles PRO-BRAND-01
+Tests `angular/tests/seo.cjs` et `angular/tests/browser.cjs` étendus. Attendre la preuve CI et une revue visuelle (mobile/desktop) avant qualification globale.

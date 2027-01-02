@@ -60,3 +60,10 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Run [52993483522](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522), commit 29519d5bda6b5cf437380284885e14a12049a1f4 : succès complet, npm ci, compilation SSG, SEO, recette navigateur à la racine et sous /nicolas-schirmer-pro/.
 - 9 routes x 3 largeurs pour chaque base, clavier et focus, lecture/pause audio, calculateurs, Atlas, 9 liens internes par base. 8/8 couples de tokens contrastés (6.60 à 15.27:1, seuil 4.5:1). Correction du calcul hex abrégé validée. Pas de certification WCAG exhaustive.
 - Lockfile version 3 commité ; CI lecture seule. GO technique sur le périmètre testé ; NO-GO publication réelle : Pages, autorisation, smoke test public, IQC composite et parité exhaustive restent ouverts.
+
+## 02/01/2027 — Identité MS Banking Consulting
+
+- Candidat Angular uniquement : marque dans l’en-tête, accueil, pied, titres et Open Graph. Identité personnelle, parcours, contact et routes conservés.
+- Contrôles Playwright ajoutés sur les neuf routes (SSR sans JavaScript, navigateur avec JavaScript et préfixe Pages). CI à vérifier sur la PR de branding, puis revue visuelle et qualification indépendante.
+- La capture du sponsor indique Pages en ligne et source GitHub Actions ; elle ne prouve pas l’identité du paquet Angular effectivement servi. Le verdict de publication reste inchangé faute de preuve du paquet public et d’autorisation.
+- Aucun verdict GO sur ce nouvel incrément avant exécution ; disponibilité juridique et domaines non attestés.

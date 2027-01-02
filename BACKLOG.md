@@ -59,3 +59,12 @@ Le pilote est noindex, non publié; main inchangée. Version Angular choisie par
 | PRO-ANG-09 | Déploiement statique | Préfixe Pages, anciens liens, HTTP 200 | Bloqué Pages ; non publié |
 
 Référence de qualification : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52988363304. GO technique candidat, NO-GO publication. Aucun merge.
+
+## Identité éditoriale — 02/01/2027
+
+| ID | Exigence | Acceptation | Statut |
+|---|---|---|---|
+| PRO-BRAND-01 | Afficher MS Banking Consulting sur le candidat Angular | En-tête, accueil, pied de page, titres et métadonnées des 9 routes ; parcours et contact de Nicolas conservés | Implémenté ; recette CI et revue visuelle à réaliser |
+| PRO-BRAND-02 | Vérifier disponibilité commerciale | Antériorités à l’identique et similaires, noms de domaine, validation du sponsor avant frais ou lancement | À faire ; aucun achat ni dépôt de marque |
+
+Le dépôt, les URL canoniques, le noindex de prévisualisation et la publication restent inchangés. Aucun déploiement.
