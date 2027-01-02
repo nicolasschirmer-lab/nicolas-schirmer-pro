@@ -35,6 +35,28 @@
           }
         }
       }
+    },
+    "showcase": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src/showcase",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/showcase/main.ts",
+            "index": "src/showcase/index.html",
+            "tsConfig": "tsconfig.showcase.json",
+            "outputPath": "dist/showcase",
+            "baseHref": "./",
+            "styles": [
+              "src/design-tokens.css"
+            ],
+            "assets": [],
+            "sourceMap": false
+          }
+        }
+      }
     }
   }
 }
