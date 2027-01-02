@@ -9,6 +9,6 @@ GO technique périmètre testé ; NO-GO publication. Les réserves ci-dessus pr�
 Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/52993483522
 
 ## Identité commerciale envisagée (02/01/2027)
-MS Banking Consulting — Conseil bancaire & transformation digitale. Nicolas Schirmer reste le consultant identifié et le contact. Ne pas présenter une structure immatriculée ou une marque déposée sans justificatif.
+NS Banking Consulting — Conseil bancaire & transformation digitale. Nicolas Schirmer reste le consultant identifié et le contact. Ne pas présenter une structure immatriculée ou une marque déposée sans justificatif.
 
 - Précision métier validée par Nicolas : 25+ ans d’expérience professionnelle bancaire et financière. Appliquer de manière cohérente au profil, au parcours et à Atlas.
