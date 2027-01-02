@@ -22,7 +22,7 @@ jobs:
       - run: npm run build
       - name: Verify static HTML output
         run: |
-          for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire; do
+          for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire portfolio; do
             file="dist/site/browser/${route:+$route/}index.html"
             test -s "$file"
             grep -qi '<h1' "$file"
@@ -47,6 +47,7 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node tests/browser.cjs
           node tests/seo.cjs
+          node tests/showcase.cjs
       - name: Verify GitHub Pages subpath without deployment
         run: |
           npm run build -- --base-href /nicolas-schirmer-pro/
@@ -55,6 +56,7 @@ jobs:
           python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/pages-preview &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4174/nicolas-schirmer-pro/ >/dev/null && break; sleep 1; done
           SITE_BASE=http://127.0.0.1:4174/nicolas-schirmer-pro/ node tests/browser.cjs
+          SITE_BASE=http://127.0.0.1:4174/nicolas-schirmer-pro/ node tests/showcase.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: angular-pilot
@@ -118,7 +120,7 @@ jobs:
             done
             return 1
           }
-          for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire; do
+          for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire portfolio; do
             verify "${route:+$route/}" "_site/${route:+$route/}index.html"
           done
           while IFS= read -r -d '' file; do
