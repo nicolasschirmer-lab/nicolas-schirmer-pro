@@ -79,3 +79,6 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 
 ## Palette bleu pastel — 02/01/2027
 - Implémentation candidate c2b286f3ddb87da0340b357bf4f6a98356f52011 ; contrastes calculés à partir des tokens : texte principal/pastel 11,43:1, texte secondaire/pastel 5,61:1, accent/pastel 6,75:1, accent/blanc 8,32:1. Les tests navigateur étendent le contrôle aux surfaces pastel et vérifient les trois fonds effectivement rendus. Exécution CI et revue visuelle à confirmer. Aucun déploiement.
+
+## Correction du nom — 02/01/2027
+Le sponsor confirme **NS Banking Consulting** (initiales Nicolas Schirmer) et non l’ancienne appellation. Le changement couvre le nom éditorial, les métadonnées et les assertions de test. La palette pastel est inchangée (CI du candidat précédent : run 53224548640 réussi). Les preuves historiques portant l’ancienne appellation sont conservées ; une nouvelle qualification du candidat corrigé est requise. L’URL publique et les branches techniques existantes ne sont pas renommées. La PR #6 d’hébergement direct doit être réalignée avant toute bascule : son ancienne cible n’est pas approuvée. Aucun déploiement.
