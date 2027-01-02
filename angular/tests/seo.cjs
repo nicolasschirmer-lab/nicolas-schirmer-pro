@@ -3,11 +3,12 @@ const fs=require('node:fs');
 const {chromium}=require('playwright');
 const brand='MS Banking Consulting';
 const routes=['','parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire'];
-const base='https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/';
+const base='https://nicolasschirmer-lab.github.io/ms-banking-consulting/';
+const preview=process.env.SITE_BASE||'http://127.0.0.1:4173/';
 (async()=>{const browser=await chromium.launch();try{
 const page=await browser.newPage({javaScriptEnabled:false});const titles=new Set(),descriptions=new Set();
 for(const route of routes){
-const response=await page.goto('http://127.0.0.1:4173/'+(route?route+'/':''));
+const response=await page.goto(preview+(route?route+'/':''));
 assert.equal(response.status(),200);
 const title=await page.title();assert.ok(title.trim());assert.ok(!titles.has(title));titles.add(title);assert.ok(title.includes(brand),'Missing brand in title: '+route);
 assert.equal(await page.locator('meta[property="og:site_name"]').getAttribute('content'),brand);

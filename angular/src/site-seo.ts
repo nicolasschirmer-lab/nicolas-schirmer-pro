@@ -3,7 +3,7 @@ import {SITE_BRAND} from './site-brand';
 import {DOCUMENT} from '@angular/common';
 import {Meta,Title} from '@angular/platform-browser';
 import {TitleStrategy,RouterStateSnapshot} from '@angular/router';
-const PUBLIC_BASE='https://nicolasschirmer-lab.github.io/nicolas-schirmer-pro/';
+const PUBLIC_BASE='https://nicolasschirmer-lab.github.io/ms-banking-consulting/';
 @Injectable()
 export class SiteSeo extends TitleStrategy {
  private readonly meta=inject(Meta);

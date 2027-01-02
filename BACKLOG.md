@@ -69,3 +69,13 @@ Référence de qualification : https://github.com/nicolasschirmer-lab/nicolas-sc
 | PRO-BRAND-03 | Préserver les liens historiques `.html` lors de la bascule | Huit alias statiques avec redirection relative, lien de secours et canonical ; accueil `index.html` conservé ; tests sur les deux bases | Implémenté ; nouvelle CI à vérifier |
 
 Le dépôt, les URL canoniques, le noindex de prévisualisation et la publication restent inchangés. Aucun déploiement.
+
+## Hébergement direct — candidat
+
+| ID | Exigence | Acceptation | Statut |
+|---|---|---|---|
+| PRO-HOST-01 | Préparer le nouveau préfixe public `/ms-banking-consulting/` | 9 routes, 8 alias, SEO et actifs accessibles ; canonical/sitemap cohérents | Implémenté ; CI à qualifier |
+| PRO-HOST-02 | Provisionner le dépôt public dédié et Pages | Aucun paiement, aucune modification du dépôt historique ; publication manuelle depuis main du nouveau dépôt uniquement | Dépôt cible non confirmé, à créer et configurer |
+| PRO-HOST-03 | Vérifier le site public sous la nouvelle adresse | HTTP 200 + contenu identique au paquet qualifié ; contrôle navigateur ; retour arrière | À faire après qualification indépendante et autorisation |
+
+Le dépôt actuel reste intact ; une seule source active après bascule, historique conservé. Pas de réservation de domaine ni d’achat.
