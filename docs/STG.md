@@ -10,3 +10,5 @@ Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/run
 
 ## Recette identité
 Sur les neuf routes : marque dans l’en-tête, le pied et le titre ; Open Graph et SSR sans JavaScript conformes. Accueil : H1 de marque, consultant et signature visibles. Préserver les tests de préfixe Pages et de régression.
+
+Contrôler le statut HTTP 200 et le parcours de redirection des huit alias sous `/` et `/nicolas-schirmer-pro/`, ainsi que l’accès à `index.html` ; ne pas confondre alias et redirection HTTP 301.

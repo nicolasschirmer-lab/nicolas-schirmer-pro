@@ -66,5 +66,6 @@ Référence de qualification : https://github.com/nicolasschirmer-lab/nicolas-sc
 |---|---|---|---|
 | PRO-BRAND-01 | Afficher MS Banking Consulting sur le candidat Angular | En-tête, accueil, pied de page, titres et métadonnées des 9 routes ; parcours et contact de Nicolas conservés | Implémenté ; recette CI et revue visuelle à réaliser |
 | PRO-BRAND-02 | Vérifier disponibilité commerciale | Antériorités à l’identique et similaires, noms de domaine, validation du sponsor avant frais ou lancement | À faire ; aucun achat ni dépôt de marque |
+| PRO-BRAND-03 | Préserver les liens historiques `.html` lors de la bascule | Huit alias statiques avec redirection relative, lien de secours et canonical ; accueil `index.html` conservé ; tests sur les deux bases | Implémenté ; nouvelle CI à vérifier |
 
 Le dépôt, les URL canoniques, le noindex de prévisualisation et la publication restent inchangés. Aucun déploiement.

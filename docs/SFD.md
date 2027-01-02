@@ -10,3 +10,5 @@ Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/run
 
 ## Identité éditoriale
 Afficher MS Banking Consulting dans la navigation, le H1 de l’accueil, le pied de page et les métadonnées sur les neuf routes. La signature apparaît à l’accueil ; le nom personnel reste visible ainsi que le contact existant.
+
+Les huit liens historiques `.html` doivent mener à la page équivalente, pas à l’accueil ; `index.html` et l’URL racine restent accessibles.

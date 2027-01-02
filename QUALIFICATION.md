@@ -67,3 +67,5 @@ Suivi de la recette finale : [issue #1](https://github.com/nicolasschirmer-lab/n
 - Contrôles Playwright ajoutés sur les neuf routes (SSR sans JavaScript, navigateur avec JavaScript et préfixe Pages). CI à vérifier sur la PR de branding, puis revue visuelle et qualification indépendante.
 - La capture du sponsor indique Pages en ligne et source GitHub Actions ; elle ne prouve pas l’identité du paquet Angular effectivement servi. Le verdict de publication reste inchangé faute de preuve du paquet public et d’autorisation.
 - Aucun verdict GO sur ce nouvel incrément avant exécution ; disponibilité juridique et domaines non attestés.
+
+- Compatibilité : les huit liens historiques `.html` ont été relevés sur le site effectivement publié le 02/01/2027. Ajout d’alias statiques à destination des routes Angular, avec contrôle du contenu, de la redirection et des canoniques. Nouvelle qualification requise sur le commit qui les introduit.

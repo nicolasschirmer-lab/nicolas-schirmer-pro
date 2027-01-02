@@ -10,3 +10,5 @@ Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/run
 
 ## Contrôles PRO-BRAND-01
 Tests `angular/tests/seo.cjs` et `angular/tests/browser.cjs` étendus. Attendre la preuve CI et une revue visuelle (mobile/desktop) avant qualification globale.
+
+PRO-BRAND-03 : vérifier huit fichiers `.html`, canonical et lien de secours, URL finale et identité cible dans Chromium aux deux préfixes.

@@ -23,6 +23,13 @@ assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute
 assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
 console.log('PASS SEO preview',route||'home');
 }
+for(const route of routes.filter(Boolean)){
+ const alias=fs.readFileSync('dist/site/browser/'+route+'.html','utf8');
+ assert.ok(alias.includes('href="'+base+route+'/"'),'Legacy canonical '+route);
+ assert.ok(alias.includes('content="0;url=./'+route+'/"'),'Legacy meta refresh '+route);
+ assert.ok(alias.includes('<a href="./'+route+'/"'),'Legacy fallback link '+route);
+}
+console.log('PASS legacy canonicals and fallback links');
 const sitemap=fs.readFileSync('dist/site/browser/sitemap.xml','utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),routes.map(route=>base+(route?route+'/':'')));
 const robots=fs.readFileSync('dist/site/browser/robots.txt','utf8');

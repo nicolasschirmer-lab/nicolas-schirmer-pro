@@ -76,5 +76,15 @@ for(const route of routes){
  }
 }
 console.log('PASS internal links '+seen.size);
+// Compatibilité des anciens liens publics .html, y compris le lien d'accueil.
+const oldHome=await page.request.get(base+'index.html');assert.equal(oldHome.status(),200);assert.ok((await oldHome.text()).includes('MS Banking Consulting'));
+for(const route of routes.filter(Boolean)){
+ const old=base+route+'.html', target=base+route+'/';
+ const alias=await page.request.get(old);assert.equal(alias.status(),200,'Legacy URL '+old);
+ assert.ok((await alias.text()).includes('content="0;url=./'+route+'/"'),'Legacy redirect '+route);
+ await page.goto(old);await page.waitForURL(target);await page.locator('main h1').waitFor();
+ assert.equal(await page.locator('site-header .brand').innerText(),'MS Banking Consulting');
+ console.log('PASS legacy URL '+route+'.html');
+}
 assert.deepEqual(errors,[]);console.log('PASS calculators and Atlas');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -10,3 +10,5 @@ Preuve : https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/run
 
 ## Décision branding (02/01/2027)
 Centraliser le nom et la signature dans `angular/src/site-brand.ts` ; aligner le document HTML initial et les métadonnées SSR. Conserver routes, URL canonique, dépôt, base-href et conditions de publication.
+
+Les anciens chemins de pages sont conservés par des fichiers d’alias statiques dans `angular/public/` (meta refresh relatif, lien de secours, canonical absolu, noindex). Aucun serveur de redirection ni changement de base d’hébergement.
