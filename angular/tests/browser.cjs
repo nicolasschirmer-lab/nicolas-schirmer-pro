@@ -66,10 +66,14 @@ for(const route of ['', 'atlas/', 'credit-bancaire/']){
 const contrast=await page.evaluate(()=>{
  const css=getComputedStyle(document.documentElement);
  const lum=hex=>{const raw=hex.trim().replace('#','');const full=raw.length===3?[...raw].map(x=>x+x).join(''):raw;if(!/^[0-9a-f]{6}$/i.test(full))throw Error('Invalid color token '+hex);const c=full.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
- const pairs=[['ink','surface'],['ink','background'],['muted','surface'],['muted','background'],['accent','surface'],['accent','background'],['danger','surface'],['success','surface']];
+ const pairs=[['ink','surface'],['ink','background'],['muted','surface'],['muted','background'],['accent','surface'],['accent','background'],['ink','pastel'],['muted','pastel'],['accent','pastel'],['ink','footer'],['muted','footer'],['accent','footer'],['danger','surface'],['success','surface']];
  return pairs.map(([a,b])=>{const x=lum(css.getPropertyValue('--color-'+a)),y=lum(css.getPropertyValue('--color-'+b));return {pair:a+'/'+b,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}});
 });
 for(const {pair,ratio} of contrast){assert.ok(ratio>=4.5,pair+' contrast '+ratio);console.log('PASS contrast '+pair+' '+ratio.toFixed(2))}
+await page.goto(base);
+const colors=await page.evaluate(()=>({header:getComputedStyle(document.querySelector('site-header header')).backgroundColor,hero:getComputedStyle(document.querySelector('site-hero section')).backgroundColor,footer:getComputedStyle(document.querySelector('site-footer footer')).backgroundColor}));
+assert.deepEqual(colors,{header:'rgb(216, 234, 248)',hero:'rgb(216, 234, 248)',footer:'rgb(226, 239, 250)'});
+console.log('PASS pastel palette');
 const routes=['','parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire'];
 const seen=new Set();
 for(const route of routes){
