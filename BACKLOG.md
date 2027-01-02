@@ -73,3 +73,5 @@ Le dépôt, les URL canoniques, le noindex de prévisualisation et la publicatio
 - PRO-07 : URL LinkedIn exacte confirmée par le sponsor et testée structurellement dans le candidat Angular ; accessibilité externe du profil non attestée.
 - PRO-ANG-08 : `npm ci` et lockfile validés sur le candidat ; audit complémentaire de la chaîne de test nécessaire (écart message npm installation Playwright / audit JSON).
 - PRO-ANG-09 : paquet Pages préparé et vérifié localement sur la CI ; publication Angular non attestée. Voir [run 53223965743](https://github.com/nicolasschirmer-lab/nicolas-schirmer-pro/actions/runs/53223965743) et QUALIFICATION.md.
+
+- PRO-BRAND-04 (P1) : palette bleu pastel demandée le 02/01/2027. En-tête et accueil #D8EAF8, fond #EDF5FC, pied #E2EFFA, accent #15527B, texte #142D45 ; cartes blanches. Critères : palette appliquée, contrastes texte/fond ≥ 4,5:1 et recette responsive sur les deux bases. Implémenté, tests CI à confirmer sur c2b286f3ddb87da0340b357bf4f6a98356f52011.
