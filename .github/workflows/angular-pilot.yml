@@ -20,13 +20,21 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - run: npm run build:showcase
+      - name: Assemble isolated portfolio
+        run: |
+          set -eu
+          test -s dist/showcase/browser/index.html
+          test ! -e dist/site/browser/portfolio
+          mkdir dist/site/browser/portfolio
+          cp -a dist/showcase/browser/. dist/site/browser/portfolio/
       - name: Verify static HTML output
         run: |
           for route in '' parcours expertises cas applications atlas contact affacturage-imx credit-bancaire portfolio; do
             file="dist/site/browser/${route:+$route/}index.html"
             test -s "$file"
-            grep -qi '<h1' "$file"
-            grep -qi 'name="description"' "$file"
+            if [ "$route" = portfolio ]; then grep -qi '<showcase-root' "$file"; else grep -qi '<h1' "$file"; fi
+            if [ "$route" != portfolio ]; then grep -qi 'name="description"' "$file"; fi
             echo "PASS static HTML: ${route:-home}"
           done
       - run: npm install --no-save playwright@1.51.1
@@ -51,6 +59,11 @@ jobs:
       - name: Verify GitHub Pages subpath without deployment
         run: |
           npm run build -- --base-href /nicolas-schirmer-pro/
+          npm run build:showcase
+          test -s dist/showcase/browser/index.html
+          test ! -e dist/site/browser/portfolio
+          mkdir dist/site/browser/portfolio
+          cp -a dist/showcase/browser/. dist/site/browser/portfolio/
           mkdir -p /tmp/pages-preview
           ln -s "$PWD/dist/site/browser" /tmp/pages-preview/nicolas-schirmer-pro
           python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/pages-preview &
