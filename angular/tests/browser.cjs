@@ -4,6 +4,15 @@ const assert=require('node:assert/strict');
 const page=await browser.newPage({viewport:{width:390,height:844}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const base=process.env.SITE_BASE||'http://127.0.0.1:4173/';
+const linkedin='https://www.linkedin.com/in/nicolas-schirmer-869a77162/';
+async function verifyLinkedin(link){
+ assert.equal(await link.count(),1);
+ assert.equal(await link.getAttribute('href'),linkedin);
+ assert.equal(await link.getAttribute('target'),'_blank');
+ const rel=(await link.getAttribute('rel')).split(/\s+/);
+ assert.ok(rel.includes('noopener')&&rel.includes('noreferrer'));
+ assert.equal(await link.isVisible(),true);
+}
 for(const width of [360,768,1280]){
 await page.setViewportSize({width,height:850});
 for(const route of ['', 'parcours','expertises','cas','applications','atlas','contact','affacturage-imx','credit-bancaire']){
@@ -14,6 +23,8 @@ for(const route of ['', 'parcours','expertises','cas','applications','atlas','co
  assert.equal(await page.locator('audio').evaluate(a=>a.paused&&!a.autoplay),true);
  assert.equal(await page.locator('html').getAttribute('lang'),'fr');
  assert.equal(await page.locator('#contenu').count(),1);
+ await verifyLinkedin(page.locator('site-footer a[href*="linkedin.com"]'));
+ if(route==='contact')await verifyLinkedin(page.locator('main a[href*="linkedin.com"]'));
  assert.equal(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size}),true);
  console.log('PASS responsive route '+width+' '+(route||'home'));
 }}
